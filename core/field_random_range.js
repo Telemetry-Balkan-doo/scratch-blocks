@@ -24,8 +24,8 @@ Blockly.FieldRandomRange = function(minValue, maxValue, opt_minLabel, opt_maxLab
   ]);
 
   Blockly.FieldRandomRange.superClass_.constructor.call(
-    this,
-    value
+      this,
+      value
   );
 
   this.addArgType('randomrange');
@@ -44,10 +44,10 @@ goog.inherits(
  */
 Blockly.FieldRandomRange.fromJson = function(options) {
   var field = new Blockly.FieldRandomRange(
-    options['min'] || 1,
-    options['max'] || 10,
-    options['label0'],
-    options['label1']
+      options['min'] || 1,
+      options['max'] || 10,
+      options['label0'],
+      options['label1']
   );
 
   if (options['value']) {
@@ -74,17 +74,17 @@ Blockly.FieldRandomRange.prototype.init = function(_block) {
   this.arrowY_ = 11;
 
   this.arrow_ = Blockly.utils.createSvgElement(
-    'image',
-    {
-      'height': this.arrowSize_ + 'px',
-      'width': this.arrowSize_ + 'px'
-    }
+      'image',
+      {
+        'height': this.arrowSize_ + 'px',
+        'width': this.arrowSize_ + 'px'
+      }
   );
 
   this.arrow_.setAttributeNS(
-    'http://www.w3.org/1999/xlink',
-    'xlink:href',
-    Blockly.mainWorkspace.options.pathToMedia +
+      'http://www.w3.org/1999/xlink',
+      'xlink:href',
+      Blockly.mainWorkspace.options.pathToMedia +
       'dropdown-arrow-dark.svg'
   );
 
@@ -93,10 +93,10 @@ Blockly.FieldRandomRange.prototype.init = function(_block) {
   this.fieldGroup_.appendChild(this.arrow_);
 
   this.mouseUpWrapper_ = Blockly.bindEvent_(
-    this.arrow_,
-    'mouseup',
-    this,
-    this.showEditor_
+      this.arrow_,
+      'mouseup',
+      this,
+      this.showEditor_
   );
 
   this.disableColourChange_ = true;
@@ -138,13 +138,13 @@ Blockly.FieldRandomRange.prototype.setText = function(newText) {
 
   if (this.sourceBlock_ && Blockly.Events.isEnabled()) {
     Blockly.Events.fire(
-      new Blockly.Events.BlockChange(
-        this.sourceBlock_,
-        'field',
-        this.name,
-        oldText,
-        newText
-      )
+        new Blockly.Events.BlockChange(
+            this.sourceBlock_,
+            'field',
+            this.name,
+            oldText,
+            newText
+        )
     );
   }
 
@@ -194,8 +194,8 @@ Blockly.FieldRandomRange.prototype.positionArrow = function(_x) {
   this.arrowX_ = arrowCenterX - this.arrowSize_ / 2;
 
   this.arrow_.setAttribute(
-    'transform',
-    'translate(' +
+      'transform',
+      'translate(' +
       (this.arrowX_ - 7) +
       ',' +
       (this.arrowY_ - 5) +
@@ -222,8 +222,8 @@ Blockly.FieldRandomRange.prototype.showEditor_ = function() {
 
   contentDiv.setAttribute('role', 'group');
   contentDiv.setAttribute(
-    'aria-label',
-    'Range of a random number'
+      'aria-label',
+      'Range of a random number'
   );
 
   contentDiv.style.width = '240px';
@@ -231,37 +231,37 @@ Blockly.FieldRandomRange.prototype.showEditor_ = function() {
   var values = this.getInputValues();
 
   this.appendNumberInput_(
-    contentDiv,
-    this.minLabel_,
-    values[0],
-    0
+      contentDiv,
+      this.minLabel_,
+      values[0],
+      0
   );
 
   this.appendNumberInput_(
-    contentDiv,
-    this.maxLabel_,
-    values[1],
-    1
+      contentDiv,
+      this.maxLabel_,
+      values[1],
+      1
   );
 
   var block = this.sourceBlock_;
 
   Blockly.DropDownDiv.setColour(
-    block.getColour(),
-    block.getColourTertiary()
+      block.getColour(),
+      block.getColourTertiary()
   );
 
   Blockly.DropDownDiv.setCategory(
-    (block.parentBlock_ || block).getCategory()
+      (block.parentBlock_ || block).getCategory()
   );
 
   Blockly.DropDownDiv.showPositionedByBlock(
-    this,
-    block,
-    function() {
-      contentDiv.removeAttribute('role');
-      contentDiv.removeAttribute('aria-label');
-    }
+      this,
+      block,
+      function() {
+        contentDiv.removeAttribute('role');
+        contentDiv.removeAttribute('aria-label');
+      }
   );
 };
 
@@ -319,10 +319,10 @@ Blockly.FieldRandomRange.prototype.appendNumberInput_ = function(
     var inputs = contentDiv.querySelectorAll('input');
 
     this.setValue(
-      JSON.stringify([
-        inputs[0].value,
-        inputs[1].value
-      ])
+        JSON.stringify([
+          inputs[0].value,
+          inputs[1].value
+        ])
     );
   }.bind(this));
 };
