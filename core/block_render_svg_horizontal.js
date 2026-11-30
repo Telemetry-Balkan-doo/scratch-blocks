@@ -431,6 +431,7 @@ Blockly.BlockSvg.prototype.RenderConnections = function(block, opt_bubble) {
  * @param {boolean=} opt_bubble Whether to propagate the re-render to parent blocks.
  */
 Blockly.BlockSvg.prototype.RenderReporters = function(block, opt_bubble) {
+  /* eslint-disable no-use-before-define */
   if (block.type === 'Reporter_get_distance_to_obstacle') {
     Rerender(block, opt_bubble);
   }
@@ -491,6 +492,7 @@ Blockly.BlockSvg.prototype.RenderReporters = function(block, opt_bubble) {
     Blockly.BlockSvg.CORNER_RADIUS = oldRadius;
     Blockly.BlockSvg.SEP_SPACE_Y = oldSepY;
   }
+  /* eslint-disable no-use-before-define */
 };
 
 /**
