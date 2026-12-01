@@ -1,0 +1,51 @@
+name: Package release
+
+on:
+    push:
+        tags:
+            - 'v*-custom.*'
+
+permissions:
+    contents: write
+
+concurrency:
+    group: package-${{ github.ref }}
+    cancel-in-progress: false
+
+jobs:
+    release:
+        runs-on: ubuntu-latest
+        timeout-minutes: 30
+        steps:
+            - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+            - uses: actions/setup-node@395ad3262231945c25e8478fd5baf05154b1d79f # v6
+              with:
+                  node-version: '20'
+            - uses: pnpm/action-setup@v4
+              with:
+                  version: 10.34.9
+                  run_install: false
+            - uses: actions/setup-java@f2beeb24e141e01a676f977032f5a29d81c9e27e # v5
+              if: github.event.repository.name == 'scratch-blocks'
+              with:
+                  distribution: temurin
+                  java-version: '17'
+            - name: Install build dependencies
+              run: pnpm --config.ignore-scripts=true import && pnpm install --frozen-lockfile --ignore-scripts
+            - name: Build distribution
+              run: node scripts/package-release.cjs build
+            - name: Package distribution
+              env:
+                  RELEASE_TAG: ${{ github.ref_name }}
+                  SOURCE_SHA: ${{ github.sha }}
+              run: node scripts/package-release.cjs pack "$RELEASE_TAG" "$SOURCE_SHA" "$RUNNER_TEMP/scratch-release"
+            - name: Publish release archives
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  RELEASE_TAG: ${{ github.ref_name }}
+              run: >-
+                  gh release create "$RELEASE_TAG"
+                  "$RUNNER_TEMP"/scratch-release/*.tgz
+                  "$RUNNER_TEMP"/scratch-release/*.json
+                  --verify-tag --title "$RELEASE_TAG"
+                  --notes "Package built from $GITHUB_SHA."
