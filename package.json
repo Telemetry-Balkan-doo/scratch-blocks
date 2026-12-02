@@ -15,7 +15,7 @@
     "deploy": "rimraf gh-pages/closure-library/scripts/ci/CloseAdobeDialog.exe && gh-pages -t -d gh-pages -m \"Build for $(git log --pretty=format:%H -n1) [skip ci]\"",
     "prepare": "husky install",
     "prepublish": "python build.py && webpack",
-    "watch": "python build.py && webpack --watch",
+    "watch": "node scripts/require-development-container.cjs && python3 build.py && webpack --watch",
     "test": "npm run test:messages && npm run test:unit",
     "test:lint": "eslint .",
     "test:messages": "npm run translate && node i18n/test_scratch_msgs.js",
