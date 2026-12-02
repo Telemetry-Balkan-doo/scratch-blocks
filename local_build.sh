@@ -34,7 +34,7 @@
 #   found.
 # - Add a flag for generating horizontal (still default to vertical).
 
-node "$(dirname "$0")/scripts/require-development-container.cjs" || exit $?
+node "$(dirname "$0")/scripts/require-development-environment.cjs" || exit $?
 
 # Find the Closure Compiler.
 if [ -f "$(npm root)/google-closure-compiler/compiler.jar" ]; then
