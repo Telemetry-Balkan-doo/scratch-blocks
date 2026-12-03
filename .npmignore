@@ -24,3 +24,9 @@ common.pyc
 
 # Exclude already built packages from testing with npm pack
 /scratch-blocks-*.{tar,tgz}
+
+# Local Graphify tooling and output
+/.agents/skills/graphify/
+/graphify-out/
+/scripts/graphify-maintenance.cjs
+/tmp/graphify-*/

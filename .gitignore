@@ -44,3 +44,9 @@ python_compressed.js
 /*compiler*.jar
 /local_blockly_compressed_vertical.js
 /chromedriver
+
+# Graphify local state
+/graphify-out/*
+!/graphify-out/.graphify_build.json
+!/graphify-out/graph.json
+/tmp/graphify-*/
