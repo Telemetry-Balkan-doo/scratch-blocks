@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+
+branch=$(git symbolic-ref --quiet HEAD) || {
+    status=$?
+    if [ "$status" -ne 1 ]; then
+        exit "$status"
+    fi
+}
+
+case "$branch" in
+    refs/heads/dev|refs/heads/main)
+        printf 'Direct commits on %s are blocked. Commit on a task branch and open a pull request.\n' "${branch#refs/heads/}" >&2
+        exit 1
+        ;;
+esac
