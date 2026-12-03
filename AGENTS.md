@@ -1,4 +1,32 @@
-# Repository rules
+# Scratch Blocks repository rules
+
+## Source layout
+
+- Scratch Blocks is a Blockly-based JavaScript library for the visual editor.
+  Edit shared workspace and editor behavior in `core/`, common blocks in
+  `blocks_common/`, and layout-specific blocks in `blocks_horizontal/` or
+  `blocks_vertical/`. Check both layouts when changing shared behavior.
+- Keep this project's Closure compiler and Webpack 4 build. `build.py` uses
+  Python 3 and Java 17 to compile Closure sources before Webpack bundles the
+  library. Make changes in source files and regenerate bundles through the
+  build when needed.
+- Keep message identifiers and placeholders intact. The localization tooling
+  lives in `i18n/` and uses the messages under `msg/`.
+
+## Development and checks
+
+- In the ORB development workspace, use its pinned Node.js and pnpm versions
+  and shared `pnpm-lock.yaml`. The workspace root owns dependency resolution
+  and provides `pnpm build:blocks` for building this package.
+- `pnpm run test:lint` runs ESLint only. The JSUnit tests are under
+  `tests/jsunit/`. Run tests and builds only with explicit permission for
+  the current task.
+
+## Humanizer
+
+- Read `.agents/skills/humanizer/SKILL.md` before editing documentation,
+  comments or user-facing text. Preserve message keys, placeholders,
+  technical terms and commands.
 
 ## Graphify
 
