@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+while read -r _local_ref _local_oid remote_ref _remote_oid; do
+    case "$remote_ref" in
+        refs/heads/dev|refs/heads/main)
+            printf 'Direct pushes to %s are blocked. Push a task branch and open a pull request.\n' "${remote_ref#refs/heads/}" >&2
+            exit 1
+            ;;
+    esac
+done

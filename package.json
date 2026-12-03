@@ -13,7 +13,7 @@
   "browser": "./shim/vertical.js",
   "scripts": {
     "deploy": "rimraf gh-pages/closure-library/scripts/ci/CloseAdobeDialog.exe && gh-pages -t -d gh-pages -m \"Build for $(git log --pretty=format:%H -n1) [skip ci]\"",
-    "prepare": "husky install",
+    "prepare": "husky",
     "prepublish": "python build.py && webpack",
     "watch": "node scripts/require-development-environment.cjs && python3 build.py && webpack --watch",
     "test": "npm run test:messages && npm run test:unit",
@@ -42,7 +42,7 @@
     "glob": "7.2.3",
     "google-closure-compiler": "20180402.0.0",
     "graceful-fs": "4.2.11",
-    "husky": "8.0.3",
+    "husky": "9.1.7",
     "json": "9.0.6",
     "rimraf": "2.7.1",
     "scratch-semantic-release-config": "4.0.0",
