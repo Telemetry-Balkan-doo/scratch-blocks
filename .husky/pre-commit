@@ -14,3 +14,6 @@ case "$branch" in
         exit 1
         ;;
 esac
+
+ROOT=$(git rev-parse --show-toplevel)
+exec node "$ROOT/scripts/graphify-maintenance.cjs" format --staged

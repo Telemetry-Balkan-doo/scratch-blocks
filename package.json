@@ -14,6 +14,10 @@
   "scripts": {
     "deploy": "rimraf gh-pages/closure-library/scripts/ci/CloseAdobeDialog.exe && gh-pages -t -d gh-pages -m \"Build for $(git log --pretty=format:%H -n1) [skip ci]\"",
     "prepare": "husky",
+    "graphify:format": "node scripts/graphify-maintenance.cjs format",
+    "graphify:check": "node scripts/graphify-maintenance.cjs format --check",
+    "graphify:update": "node scripts/graphify-maintenance.cjs update",
+    "graphify:resolve": "node scripts/graphify-maintenance.cjs resolve",
     "prepublish": "python build.py && webpack",
     "watch": "node scripts/require-development-environment.cjs && python3 build.py && webpack --watch",
     "test": "npm run test:messages && npm run test:unit",
