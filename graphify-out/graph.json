@@ -761,7 +761,7 @@
       "relation": "contains",
       "source": "core_block_render_svg_horizontal",
       "source_file": "core/block_render_svg_horizontal.js",
-      "source_location": "L481",
+      "source_location": "L480",
       "target": "core_block_render_svg_horizontal_rerender",
       "weight": 1
     },
@@ -769,9 +769,9 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "relation": "rationale_for",
-      "source": "core_block_render_svg_horizontal_rationale_434",
+      "source": "core_block_render_svg_horizontal_rationale_439",
       "source_file": "core/block_render_svg_horizontal.js",
-      "source_location": "L434",
+      "source_location": "L439",
       "target": "core_block_render_svg_horizontal",
       "weight": 1
     },
@@ -779,9 +779,9 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "relation": "rationale_for",
-      "source": "core_block_render_svg_horizontal_rationale_475",
+      "source": "core_block_render_svg_horizontal_rationale_474",
       "source_file": "core/block_render_svg_horizontal.js",
-      "source_location": "L475",
+      "source_location": "L474",
       "target": "core_block_render_svg_horizontal",
       "weight": 1
     },
@@ -829,16 +829,6 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "relation": "rationale_for",
-      "source": "core_block_svg_rationale_951",
-      "source_file": "core/block_svg.js",
-      "source_location": "L951",
-      "target": "core_block_svg",
-      "weight": 1
-    },
-    {
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "relation": "rationale_for",
       "source": "core_block_svg_rationale_952",
       "source_file": "core/block_svg.js",
       "source_location": "L952",
@@ -849,9 +839,19 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "relation": "rationale_for",
-      "source": "core_block_svg_rationale_955",
+      "source": "core_block_svg_rationale_954",
       "source_file": "core/block_svg.js",
-      "source_location": "L955",
+      "source_location": "L954",
+      "target": "core_block_svg",
+      "weight": 1
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "relation": "rationale_for",
+      "source": "core_block_svg_rationale_960",
+      "source_file": "core/block_svg.js",
+      "source_location": "L960",
       "target": "core_block_svg",
       "weight": 1
     },
@@ -899,9 +899,9 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "relation": "rationale_for",
-      "source": "core_field_textinput_rationale_238",
+      "source": "core_field_textinput_rationale_243",
       "source_file": "core/field_textinput.js",
-      "source_location": "L238",
+      "source_location": "L243",
       "target": "core_field_textinput",
       "weight": 1
     },
@@ -909,9 +909,9 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "relation": "rationale_for",
-      "source": "core_field_textinput_rationale_665",
+      "source": "core_field_textinput_rationale_670",
       "source_file": "core/field_textinput.js",
-      "source_location": "L665",
+      "source_location": "L670",
       "target": "core_field_textinput",
       "weight": 1
     },
@@ -16235,18 +16235,18 @@
     {
       "_origin": "ast",
       "file_type": "rationale",
-      "id": "core_block_render_svg_horizontal_rationale_434",
+      "id": "core_block_render_svg_horizontal_rationale_439",
       "label": "TODO: Do not delete!",
       "source_file": "core/block_render_svg_horizontal.js",
-      "source_location": "L434"
+      "source_location": "L439"
     },
     {
       "_origin": "ast",
       "file_type": "rationale",
-      "id": "core_block_render_svg_horizontal_rationale_475",
+      "id": "core_block_render_svg_horizontal_rationale_474",
       "label": "TODO: Do not delete!",
       "source_file": "core/block_render_svg_horizontal.js",
-      "source_location": "L475"
+      "source_location": "L474"
     },
     {
       "_callable": true,
@@ -16255,7 +16255,7 @@
       "id": "core_block_render_svg_horizontal_rerender",
       "label": "Rerender()",
       "source_file": "core/block_render_svg_horizontal.js",
-      "source_location": "L481"
+      "source_location": "L480"
     },
     {
       "_origin": "ast",
@@ -16301,33 +16301,33 @@
       "_origin": "ast",
       "file_type": "rationale",
       "id": "core_block_svg_rationale_928",
-      "label": "TODO: Adds the \"Add Comment\" item to the block context menu (only if the block…",
+      "label": "TODO: Adds the \"Add Comment\" item to the block context menu",
       "source_file": "core/block_svg.js",
       "source_location": "L928"
     },
     {
       "_origin": "ast",
       "file_type": "rationale",
-      "id": "core_block_svg_rationale_951",
-      "label": "TODO: Fix this properly later. reporterBubbleCoordsXY.y is hardcoded to 65 for…",
-      "source_file": "core/block_svg.js",
-      "source_location": "L951"
-    },
-    {
-      "_origin": "ast",
-      "file_type": "rationale",
       "id": "core_block_svg_rationale_952",
-      "label": "TODO: Also, the if statements for xy.x and xy.y are redundant and can be…",
+      "label": "TODO: Fix this properly later. reporterBubbleCoordsXY.y is hardcoded to 65 for…",
       "source_file": "core/block_svg.js",
       "source_location": "L952"
     },
     {
       "_origin": "ast",
       "file_type": "rationale",
-      "id": "core_block_svg_rationale_955",
-      "label": "TODO: Fix this properly later.",
+      "id": "core_block_svg_rationale_954",
+      "label": "TODO: Also, the if statements for xy.x and xy.y are redundant and can be…",
       "source_file": "core/block_svg.js",
-      "source_location": "L955"
+      "source_location": "L954"
+    },
+    {
+      "_origin": "ast",
+      "file_type": "rationale",
+      "id": "core_block_svg_rationale_960",
+      "label": "TODO: Fix this properly.",
+      "source_file": "core/block_svg.js",
+      "source_location": "L960"
     },
     {
       "_origin": "ast",
@@ -16662,18 +16662,18 @@
     {
       "_origin": "ast",
       "file_type": "rationale",
-      "id": "core_field_textinput_rationale_238",
+      "id": "core_field_textinput_rationale_243",
       "label": "TODO: This is needed to limit the number of characters that can be entered in…",
       "source_file": "core/field_textinput.js",
-      "source_location": "L238"
+      "source_location": "L243"
     },
     {
       "_origin": "ast",
       "file_type": "rationale",
-      "id": "core_field_textinput_rationale_665",
+      "id": "core_field_textinput_rationale_670",
       "label": "TODO: Handle cases like 'ten', '1.203,14', etc.",
       "source_file": "core/field_textinput.js",
-      "source_location": "L665"
+      "source_location": "L670"
     },
     {
       "_origin": "ast",

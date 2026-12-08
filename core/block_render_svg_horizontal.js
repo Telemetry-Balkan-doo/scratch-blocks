@@ -492,7 +492,7 @@ Blockly.BlockSvg.prototype.RenderReporters = function(block, opt_bubble) {
     Blockly.BlockSvg.CORNER_RADIUS = oldRadius;
     Blockly.BlockSvg.SEP_SPACE_Y = oldSepY;
   }
-  /* eslint-disable no-use-before-define */
+  /* eslint-enable no-use-before-define */
 };
 
 /**
@@ -654,7 +654,7 @@ Blockly.BlockSvg.prototype.renderCompute_ = function() {
           parent.type === 'Reporter_get_distance_to_obstacle' ||
           parent.type === 'Reporter_get_random_number'
         );
-        
+
     if (isDistanceObstacleShadow) {
       // Custom shadow size for distance reporter.
       metrics.width = 35;
