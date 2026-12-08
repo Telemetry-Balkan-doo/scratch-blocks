@@ -20743,7 +20743,7 @@ Blockly.ScratchMsgs.locales["sl"] =
     "DEFAULT_BROADCAST_MESSAGE_NAME": "sporočilo1"
 };
 
-Blockly.ScratchMsgs.locales["sr-kyrl"] =
+Blockly.ScratchMsgs.locales["sr"] =
 {
     "CONTROL_FOREVER": "понављај заувек",
     "CONTROL_REPEAT": "понови %1",
@@ -21030,6 +21030,8 @@ Blockly.ScratchMsgs.locales["sr-kyrl"] =
     "BROADCAST_MODAL_TITLE": "Нова порука",
     "DEFAULT_BROADCAST_MESSAGE_NAME": "порука1"
 };
+
+Blockly.ScratchMsgs.locales["sr-kyrl"] = Blockly.ScratchMsgs.locales['sr'];
 
 Blockly.ScratchMsgs.locales["sr-latn"] =
 {
