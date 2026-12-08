@@ -12,7 +12,6 @@
   "main": "./dist/vertical.js",
   "browser": "./shim/vertical.js",
   "scripts": {
-    "deploy": "rimraf gh-pages/closure-library/scripts/ci/CloseAdobeDialog.exe && gh-pages -t -d gh-pages -m \"Build for $(git log --pretty=format:%H -n1) [skip ci]\"",
     "prepare": "husky",
     "graphify:format": "node scripts/graphify-maintenance.cjs format",
     "graphify:check": "node scripts/graphify-maintenance.cjs format --check",
