@@ -65,6 +65,9 @@
 
         match = location.search.match(/locale=([^&]+)/);
         var locale = match ? match[1] : 'en';
+        if (locale === 'sr') {
+          locale = 'sr-kyrl';
+        }
         Blockly.ScratchMsgs.setLocale(locale);
         document.forms.options.elements.locale.value = locale;
 
@@ -514,7 +517,8 @@
           <option value="pt">Portuguese</option>
           <option value="pt-br">Portuguese (Brazil)</option>
           <option value="gd">Scottish Gaelic</option>
-          <option value="sr">Serbian</option>
+          <option value="sr-kyrl">Serbian (Cyrillic)</option>
+          <option value="sr-latn">Serbian (Latin)</option>
           <option value="sl">Slovenian</option>
           <option value="es">Spanish</option>
           <option value="es-419">Spanish (Latin America)</option>

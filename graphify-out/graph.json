@@ -3598,6 +3598,27 @@
     {
       "_origin": "ast",
       "confidence": "EXTRACTED",
+      "context": "call",
+      "relation": "calls",
+      "source": "i18n_sync_tx_translations",
+      "source_file": "i18n/sync_tx_translations.js",
+      "source_location": "L128",
+      "target": "i18n_sync_tx_translations_appendlocale",
+      "weight": 1
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "i18n_sync_tx_translations",
+      "source_file": "i18n/sync_tx_translations.js",
+      "source_location": "L119",
+      "target": "i18n_sync_tx_translations_appendlocale",
+      "weight": 1
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
       "relation": "contains",
       "source": "i18n_sync_tx_translations",
       "source_file": "i18n/sync_tx_translations.js",
@@ -3633,7 +3654,7 @@
       "relation": "indirect_call",
       "source": "i18n_sync_tx_translations",
       "source_file": "i18n/sync_tx_translations.js",
-      "source_location": "L97",
+      "source_location": "L126",
       "target": "i18n_sync_tx_translations_getlocaledata",
       "weight": 1
     },
@@ -3660,12 +3681,42 @@
     {
       "_origin": "ast",
       "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "i18n_sync_tx_translations",
+      "source_file": "i18n/sync_tx_translations.js",
+      "source_location": "L104",
+      "target": "i18n_sync_tx_translations_serbiancyrillicwords",
+      "weight": 1
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "i18n_sync_tx_translations",
+      "source_file": "i18n/sync_tx_translations.js",
+      "source_location": "L97",
+      "target": "i18n_sync_tx_translations_serbianlatinletters",
+      "weight": 1
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
       "context": "call",
       "relation": "calls",
       "source": "i18n_sync_tx_translations",
       "source_file": "i18n/sync_tx_translations.js",
-      "source_location": "L99",
-      "target": "i18n_sync_tx_translations_validate",
+      "source_location": "L132",
+      "target": "i18n_sync_tx_translations_transliterateserbian",
+      "weight": 1
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "i18n_sync_tx_translations",
+      "source_file": "i18n/sync_tx_translations.js",
+      "source_location": "L106",
+      "target": "i18n_sync_tx_translations_transliterateserbian",
       "weight": 1
     },
     {
@@ -3730,6 +3781,17 @@
       "source_file": "i18n/sync_tx_translations.js",
       "source_location": "L26",
       "target": "ref_scratch_l10n",
+      "weight": 1
+    },
+    {
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "context": "call",
+      "relation": "calls",
+      "source": "i18n_sync_tx_translations_appendlocale",
+      "source_file": "i18n/sync_tx_translations.js",
+      "source_location": "L120",
+      "target": "i18n_sync_tx_translations_validate",
       "weight": 1
     },
     {
@@ -18753,6 +18815,15 @@
       "source_location": "L1"
     },
     {
+      "_callable": true,
+      "_origin": "ast",
+      "file_type": "code",
+      "id": "i18n_sync_tx_translations_appendlocale",
+      "label": "appendLocale()",
+      "source_file": "i18n/sync_tx_translations.js",
+      "source_location": "L119"
+    },
+    {
       "_origin": "ast",
       "file_type": "code",
       "id": "i18n_sync_tx_translations_en",
@@ -18792,6 +18863,31 @@
       "label": "PATH_OUTPUT",
       "source_file": "i18n/sync_tx_translations.js",
       "source_location": "L30"
+    },
+    {
+      "_origin": "ast",
+      "file_type": "code",
+      "id": "i18n_sync_tx_translations_serbiancyrillicwords",
+      "label": "serbianCyrillicWords",
+      "source_file": "i18n/sync_tx_translations.js",
+      "source_location": "L104"
+    },
+    {
+      "_origin": "ast",
+      "file_type": "code",
+      "id": "i18n_sync_tx_translations_serbianlatinletters",
+      "label": "serbianLatinLetters",
+      "source_file": "i18n/sync_tx_translations.js",
+      "source_location": "L97"
+    },
+    {
+      "_callable": true,
+      "_origin": "ast",
+      "file_type": "code",
+      "id": "i18n_sync_tx_translations_transliterateserbian",
+      "label": "transliterateSerbian()",
+      "source_file": "i18n/sync_tx_translations.js",
+      "source_location": "L106"
     },
     {
       "_callable": true,

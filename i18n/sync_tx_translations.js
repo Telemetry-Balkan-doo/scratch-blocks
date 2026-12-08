@@ -94,13 +94,45 @@ const getLocaleData = async function (locale) {
     };
 };
 
+const serbianLatinLetters = {
+  а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', ђ: 'đ',
+  е: 'e', ж: 'ž', з: 'z', и: 'i', ј: 'j', к: 'k',
+  л: 'l', љ: 'lj', м: 'm', н: 'n', њ: 'nj', о: 'o',
+  п: 'p', р: 'r', с: 's', т: 't', ћ: 'ć', у: 'u',
+  ф: 'f', х: 'h', ц: 'c', ч: 'č', џ: 'dž', ш: 'š'
+};
+const serbianCyrillicWords = new RegExp(`[${Object.keys(serbianLatinLetters).join('')}]+`, 'gi');
+
+const transliterateSerbian = function (text) {
+  return text.replace(serbianCyrillicWords, word => {
+    const uppercase = word === word.toUpperCase();
+    return Array.from(word, letter => {
+      const lower = letter.toLowerCase();
+      const latin = serbianLatinLetters[lower];
+      if (letter === lower) return latin;
+      if (uppercase) return latin.toUpperCase();
+      return latin[0].toUpperCase() + latin.slice(1);
+    }).join('');
+  });
+};
+
+const appendLocale = function (locale, translations) {
+  validate(translations, locale);
+  file += `\nBlockly.ScratchMsgs.locales["${locale}"] =\n`;
+  file += JSON.stringify(translations, null, 4);
+  file += ';\n';
+};
+
 Promise.all(Object.keys(locales).map(getLocaleData)).then(function (values) {
-  values.forEach(function (translation) {
-    validate(translation.translations, translation.locale);
-    file += '\n';
-    file += `Blockly.ScratchMsgs.locales["${translation.locale}"] =\n`;
-    file += JSON.stringify(translation.translations, null, 4);
-    file += ';\n';
+  values.forEach(function ({locale, translations}) {
+    appendLocale(locale, translations);
+    if (locale === 'sr') {
+      file += `\nBlockly.ScratchMsgs.locales["sr-kyrl"] = Blockly.ScratchMsgs.locales['sr'];\n`;
+      const latinTranslations = Object.fromEntries(Object.entries(translations).map(([key, value]) =>
+        [key, transliterateSerbian(value)]
+      ));
+      appendLocale('sr-latn', latinTranslations);
+    }
   });
   file += '// End of combined translations\n';
   // write combined file
